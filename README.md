@@ -1,5 +1,8 @@
 # CivicLens Pune 🇮🇳
 
+**Live Demo:** [https://civiclens-pune-533148731223.asia-south1.run.app/](https://civiclens-pune-533148731223.asia-south1.run.app/)  
+**Repository:** [Gaurav2212007/Gemini-4-Sprints-civiclens-pune-Hackathon](https://github.com/Gaurav2212007/Gemini-4-Sprints-civiclens-pune-Hackathon)
+
 **Mobile-First Multimodal AI Civic Triage & Hyper-Local 15-Ward Department Router for Pune Citizens**  
 *Built for Gemini 4 Sprints Pune · Powered by the `google-genai` Interactions API (`client.interactions.create`)*
 
@@ -7,7 +10,7 @@
 
 ## Key Capabilities
 
-1. **Live Multimodal Street Hazard Analysis**: Upload or snap a photo of a street hazard (**pothole, overflowing garbage, broken streetlight, fallen tree, waterlogging, footpath encroachment, or open transformer box**). Gemini 4 inspects visual severity (`1–10`), extracts concrete street evidence, and rejects non-hazard photos cleanly.
+1. **Live Multimodal Street Hazard Analysis**: Upload or snap a photo of a street hazard (**pothole, overflowing garbage, broken streetlight, fallen tree, waterlogging, footpath encroachment, or open transformer box**). Gemini 4 (`gemini-4-hydrogen`) inspects visual severity (`1–10`), extracts concrete street evidence, and rejects non-hazard photos cleanly.
 2. **Hyper-Local Pune Jurisdiction Grounding (`data/pune_civic_directory.json`)**:
    - Covers all **15 PMC Regional Ward Offices** across 100+ Pune neighborhoods + Haversine browser GPS lookup.
    - Distinguishes **PMC Municipal Departments** (`Road`, `Solid Waste`, `Electrical`, `Garden/Disaster`, `Stormwater Drainage`, `Anti-Encroachment`) from non-PMC utilities like **MSEDCL (`1912`)** for open transformer boxes/live wires and **Pune City Traffic Police (`112` / `020-26208225`)**.
@@ -20,7 +23,8 @@
 ## Local Setup & Run (Windows PowerShell)
 
 ```powershell
-cd c:\Users\Acer\OneDrive\Desktop\civiclens-pune
+git clone [https://github.com/Gaurav2212007/Gemini-4-Sprints-civiclens-pune-Hackathon.git](https://github.com/Gaurav2212007/Gemini-4-Sprints-civiclens-pune-Hackathon.git)
+cd Gemini-4-Sprints-civiclens-pune-Hackathon
 
 # 1. Create & activate virtual environment
 py -m venv .venv
@@ -35,55 +39,3 @@ $env:GEMINI_MODEL = "gemini-4-hydrogen"
 
 # 4. Start the FastAPI server on port 8080
 uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
-```
-
-Open **http://localhost:8080** on desktop or mobile.
-
----
-
-## Deploy to Google Cloud Run (`min-instances=0`)
-
-### Option A: One-Command Deploy via `gcloud` CLI (PowerShell)
-
-```powershell
-cd c:\Users\Acer\OneDrive\Desktop\civiclens-pune
-
-gcloud run deploy civiclens-pune `
-  --source . `
-  --region asia-south1 `
-  --platform managed `
-  --allow-unauthenticated `
-  --min-instances 0 `
-  --max-instances 5 `
-  --memory 512Mi `
-  --cpu 1 `
-  --timeout 60 `
-  --set-env-vars "GEMINI_API_KEY=$env:GEMINI_API_KEY,GEMINI_MODEL=gemini-4-hydrogen"
-```
-
-### Option B: Browser-Only Deploy via Google Cloud Shell (No Local CLI Needed)
-
-1. Open [Google Cloud Console → Cloud Shell](https://shell.cloud.google.com/).
-2. Upload the `civiclens-pune` folder (or `git clone` your repo) and `cd civiclens-pune`.
-3. Run:
-   ```bash
-   export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
-
-   gcloud run deploy civiclens-pune \
-     --source . \
-     --region asia-south1 \
-     --allow-unauthenticated \
-     --min-instances=0 \
-     --max-instances=5 \
-     --memory=512Mi \
-     --set-env-vars="GEMINI_API_KEY=${GEMINI_API_KEY},GEMINI_MODEL=gemini-4-hydrogen"
-   ```
-4. Cloud Run outputs your public `https://civiclens-pune-xxxxx.asia-south1.run.app` URL ready for live mobile & projector demo!
-
----
-
-## Run Automated Tests
-
-```powershell
-pytest tests/test_app.py -v
-```
