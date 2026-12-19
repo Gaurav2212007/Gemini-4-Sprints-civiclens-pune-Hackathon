@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CivicLens Pune — Multimodal AI Civic Triage &amp; Ward Router</title>
+  <meta name="description" content="Snap a street hazard in Pune. Live Gemini 4 AI analyzes severity, routes across PMC's 15 wards, MSEDCL &amp; Traffic Police, and drafts Marathi, Hindi &amp; English complaints." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            deva: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            civic: {
+              950: '#09111f',
+              900: '#0f1d35',
+              800: '#182c4f',
+              accent: '#ea580c',
+              saffron: '#f97316',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .deva-text {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    @keyframes pulse-border {
+      0%, 100% { border-color: rgba(249, 115, 22, 0.5); }
+      50% { border-color: rgba(249, 115, 22, 1); }
+    }
+    .analyzing-ring {
+      animation: pulse-border 1.6s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-orange-200 selection:text-slate-900">
+
+  <!-- Emergency Quick-Dial Top Strip -->
+  <div class="bg-civic-950 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Pune 24x7 Civic &amp; Emergency Helplines:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <a href="tel:18001030222" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold transition">
+          <span>PMC Care:</span> <span>1800-1030-222</span>
+        </a>
+        <a href="tel:1912" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-950/80 hover:bg-red-900/80 border border-red-700/60 text-red-200 font-semibold transition">
+          <span>⚡ MSEDCL:</span> <span>1912</span>
+        </a>
+        <a href="tel:112" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-950/80 hover:bg-rose-900/80 border border-rose-700/60 text-rose-200 font-semibold transition">
+          <span>🚨 Emergency:</span> <span>112</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="bg-civic-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-700/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">CivicLens <span class="text-orange-400">Pune</span></h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-orange-500/20 text-orange-300 border border-orange-400/30">
+              पुणे नागरी तक्रार निवारण
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 leading-snug">
+            Multimodal AI Hazard Triage &amp; 15-Ward Jurisdiction Router (PMC · MSEDCL · Traffic Police)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="modelStatusBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 font-medium">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="modelNameText">Gemini 4 Live</span>
+        </span>
+        <button id="openDirectoryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-semibold text-white transition">
+          <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+          </svg>
+          <span>15 Wards &amp; SLAs</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- API Key Missing Banner (only shown if GEMINI_API_KEY is unset on server) -->
+  <div id="apiKeyMissingBanner" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-start gap-3 text-sm">
+      <span class="text-lg leading-none mt-0.5">⚠️</span>
+      <div>
+        <p class="font-bold">GEMINI_API_KEY is not configured in the server environment</p>
+        <p class="text-xs text-amber-900 mt-0.5">
+          CivicLens Pune runs strictly on live Gemini 4 API calls (zero static mocks). Set <code class="px-1.5 py-0.5 bg-amber-100 rounded font-mono">GEMINI_API_KEY</code> in your shell or Cloud Run environment variables before submitting a photo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Photo + Location Form (5 cols on desktop) -->
+      <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-orange-400 font-bold">Step 1 · Field Report</span>
+            <h2 class="text-base font-bold mt-0.5">Upload Street Hazard &amp; Location</h2>
+          </div>
+          <button id="resetFormBtn" type="button" class="text-xs text-slate-300 hover:text-white underline hidden">
+            Reset
+          </button>
+        </div>
+
+        <form id="triageForm" class="p-5 space-y-5" novalidate>
+          <!-- Photo Upload / Camera Zone -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+              1. Street Hazard Photo <span class="text-red-600">*</span>
+            </label>
+
+            <!-- Hidden file inputs: one for camera, one for gallery/files -->
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" />
+
+            <div id="dropZone" class="relative border-2 border-dashed border-slate-300 hover:border-orange-500 rounded-xl bg-slate-50/80 transition p-4 text-center cursor-pointer">
+              <!-- Empty Prompt -->
+              <div id="uploadEmptyState" class="py-4 space-y-3">
+                <div class="w-12 h-12 rounded-full bg-orange-100 text-orange-600 mx-auto flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-800">Snap or drop a Pune street hazard photo</p>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Pothole · Garbage · Streetlight · Fallen Tree · Waterlogging · Encroachment · Open Transformer
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                  <button id="takePhotoBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition">
+                    <span>📷 Use Camera</span>
+                  </button>
+                  <button id="browsePhotoBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold shadow-sm transition">
+                    <span>🖼️ Choose Photo</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preview State -->
+              <div id="uploadPreviewState" class="hidden space-y-2.5">
+                <div class="relative rounded-lg overflow-hidden bg-slate-900 max-h-64 flex items-center justify-center">
+                  <img id="imagePreview" src="" alt="Uploaded street hazard preview" class="max-h-64 w-auto object-contain mx-auto" />
+                  <span id="imageMetaBadge" class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/80 text-[11px] text-slate-200 font-mono"></span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                  <button id="changePhotoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold transition">
+                    Replace Photo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pune Locality + GPS Section -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="localitySelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                2. Pune Locality / Ward Area <span class="text-red-600">*</span>
+              </label>
+              <button id="useGpsBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364-5.364l-1.414 1.414M8.05 15.95l-1.414 1.414m0-11.314l1.414 1.414m7.9 7.9l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                </svg>
+                <span id="gpsBtnLabel">Use Browser GPS</span>
+              </button>
+            </div>
+
+            <!-- GPS Resolved Pill -->
+            <div id="gpsStatusBox" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900 flex items-start justify-between gap-2">
+              <div>
+                <p id="gpsCoordText" class="font-bold"></p>
+                <p id="gpsWardHintText" class="text-emerald-800 mt-0.5"></p>
+              </div>
+              <button id="clearGpsBtn" type="button" class="text-emerald-700 hover:text-emerald-950 font-bold text-xs shrink-0">✕</button>
+            </div>
+
+            <!-- Quick Pune Demo Chips -->
+            <div class="flex flex-wrap gap-1.5" id="quickLocalityChips">
+              <button type="button" data-loc="Kothrud" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Kothrud</button>
+              <button type="button" data-loc="FC Road" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">FC Road</button>
+              <button type="button" data-loc="Baner" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Baner</button>
+              <button type="button" data-loc="Viman Nagar" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Viman Nagar</button>
+              <button type="button" data-loc="Koregaon Park" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Koregaon Park</button>
+              <button type="button" data-loc="Hadapsar" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Hadapsar</button>
+              <button type="button" data-loc="Kasba Peth" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Kasba Peth</button>
+              <button type="button" data-loc="Sinhagad Road" class="loc-chip px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-slate-700 border border-slate-200 transition">Sinhagad Road</button>
+            </div>
+
+            <select id="localitySelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+              <option value="">Select Pune Locality (15 PMC Wards)…</option>
+            </select>
+          </div>
+
+          <!-- Optional Landmark -->
+          <div>
+            <label for="landmarkInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              3. Exact Landmark / Street <span class="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <input id="landmarkInput" type="text" maxlength="140" placeholder="e.g., Opposite Goodluck Cafe, Near Metro Pillar 18" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+
+          <!-- Optional Citizen Note -->
+          <div>
+            <label for="citizenNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              4. Brief Observation <span class="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <input id="citizenNoteInput" type="text" maxlength="220" placeholder="e.g., Two-wheelers skidding at night, unguarded since 3 days" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+
+          <!-- Form Validation Error -->
+          <div id="formErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-800 font-medium"></div>
+
+          <!-- Submit CTA -->
+          <button id="submitTriageBtn" type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+            <span id="submitBtnText">Analyze Hazard &amp; Route Complaint</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: AI Triage & Trilingual Dispatch Card (7 cols on desktop) -->
+      <section class="lg:col-span-7 space-y-5">
+
+        <!-- IDLE / READY PLACEHOLDER -->
+        <div id="idlePlaceholderCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="max-w-xl mx-auto text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold">
+              <span>Live Gemini 4 Multimodal Triage · Zero Static Mocks</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Instant Pune Civic Triage in Marathi, Hindi &amp; English
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Upload any street hazard photo on the left. CivicLens Pune inspects visual severity, distinguishes between <strong>PMC's 15 Regional Ward Offices</strong>, <strong>MSEDCL (1912)</strong>, and <strong>Pune Traffic Police</strong>, flags life-safety emergencies, and prepares an official trilingual complaint ready to send in one tap.
+            </p>
+
+            <!-- Supported Hazard Matrix Preview -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-3 text-left">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-base">🕳️ <span class="text-xs font-bold text-slate-800">Potholes</span></div>
+                <p class="text-[11px] text-slate-500 mt-0.5">PMC Road Dept · 24–48h SLA</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-base">🗑️ <span class="text-xs font-bold text-slate-800">Garbage</span></div>
+                <p class="text-[11px] text-slate-500 mt-0.5">PMC Solid Waste · 24h SLA</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-base">💡 <span class="text-xs font-bold text-slate-800">Streetlights</span></div>
+                <p class="text-[11px] text-slate-500 mt-0.5">PMC Electrical · 24–48h SLA</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-base">🌳 <span class="text-xs font-bold text-slate-800">Fallen Trees</span></div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Garden / Disaster · 4h SLA</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="text-base">🌊 <span class="text-xs font-bold text-slate-800">Waterlogging</span></div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Stormwater Drainage · 4–6h</p>
+              </div>
+              <div class="p-3 rounded-xl bg-red-50/70 border border-red-200/80">
+                <div class="text-base">⚡ <span class="text-xs font-bold text-red-900">Open Transformer</span></div>
+                <p class="text-[11px] text-red-700 mt-0.5">MSEDCL (1912) · 2–4h Critical</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOADING / LIVE GEMINI PROGRESS STATE -->
+        <div id="loadingCard" class="hidden bg-white rounded-2xl shadow-md border-2 border-orange-400 analyzing-ring p-6 sm:p-8">
+          <div class="flex flex-col items-center text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center">
+              <svg class="w-8 h-8 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900" id="loadingStageTitle">
+                Inspecting street photo with Gemini 4…
+              </h3>
+              <p class="text-xs text-slate-500 mt-1" id="loadingStageSub">
+                Evaluating hazard severity, matching Pune ward jurisdiction, and writing Marathi, Hindi &amp; English drafts.
+              </p>
+            </div>
+            <div class="w-full max-w-md bg-slate-100 rounded-xl p-3 text-left space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-slate-800 font-medium">
+                <span class="text-emerald-600 font-bold">●</span> Multimodal visual evidence &amp; risk scoring
+              </div>
+              <div class="flex items-center gap-2 text-slate-800 font-medium">
+                <span class="text-orange-500 font-bold">●</span> Grounding against 15 PMC Wards, MSEDCL &amp; Traffic Police
+              </div>
+              <div class="flex items-center gap-2 text-slate-800 font-medium">
+                <span class="text-blue-600 font-bold">●</span> Generating मराठी · हिंदी · English formal letters
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRIAGE RESULT CARD -->
+        <div id="resultCard" class="hidden space-y-4">
+
+          <!-- 1. HIGH-RISK EMERGENCY SAFETY WARNING BANNER -->
+          <div id="emergencyBanner" class="hidden rounded-2xl bg-red-950 text-white border-2 border-red-500 shadow-lg p-4 sm:p-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shrink-0 text-xl font-bold animate-pulse">
+                ⚠️
+              </div>
+              <div class="flex-1 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-red-600 text-[11px] font-extrabold uppercase tracking-wider">
+                    Immediate Public Safety Alert
+                  </span>
+                  <span class="text-xs text-red-200 font-semibold">High-Risk Street Hazard Detected</span>
+                </div>
+                <p id="safetyWarningText" class="text-sm sm:text-base font-semibold text-red-50 leading-snug"></p>
+                <div id="emergencyHelplineButtons" class="flex flex-wrap gap-2 pt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Non-Hazard Notice Banner -->
+          <div id="nonHazardBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-4 text-amber-950 text-sm">
+            <p class="font-bold">⚠️ No Clear Street / Civic Hazard Detected in Photo</p>
+            <p class="text-xs text-amber-900 mt-1">
+              Gemini analyzed the uploaded image and did not find a clear civic hazard. Please verify the photo before dispatching an official complaint to PMC or MSEDCL.
+            </p>
+          </div>
+
+          <!-- 2. MAIN TRIAGE SUMMARY & JURISDICTION ROUTING -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Header Bar -->
+            <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="agencyBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wide bg-orange-500 text-white"></span>
+                  <span id="categoryBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800 text-slate-200 border border-slate-700"></span>
+                </div>
+                <h3 id="hazardTitleText" class="text-lg sm:text-xl font-extrabold leading-snug"></h3>
+              </div>
+
+              <!-- Severity Score Pill -->
+              <div class="flex items-center gap-2.5">
+                <div id="severityBadge" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider"></div>
+                <div class="text-right">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Risk Score</div>
+                  <div id="severityScoreText" class="text-base font-extrabold text-white"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Body Content -->
+            <div class="p-5 space-y-5">
+              <!-- Jurisdiction & SLA Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Assigned Department / Utility</div>
+                  <p id="deptNameText" class="text-sm font-extrabold text-slate-900"></p>
+                  <p id="deptNameMrText" class="text-xs text-slate-600 deva-text"></p>
+                  <div class="pt-2 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold">
+                      ⏱️ SLA: <span id="slaLabelText"></span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">PMC Regional Ward Jurisdiction</div>
+                  <p id="wardNameText" class="text-sm font-extrabold text-slate-900"></p>
+                  <p id="wardNameMrText" class="text-xs text-slate-600 deva-text"></p>
+                  <p id="wardAddressText" class="text-[11px] text-slate-500"></p>
+                  <div class="pt-1 flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700">
+                    <span id="wardPhoneText"></span>
+                    <span id="reportedLocText" class="text-orange-700"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Verified Email Routing Strip -->
+              <div class="rounded-xl bg-blue-50/70 border border-blue-200/80 px-4 py-3 text-xs space-y-1">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <div><span class="font-bold text-slate-700">Official To:</span> <code id="toEmailText" class="font-mono font-semibold text-blue-900"></code></div>
+                  <div><span class="font-bold text-slate-700">CC Ward/Control:</span> <code id="ccEmailText" class="font-mono text-slate-700"></code></div>
+                </div>
+                <p id="routingRationaleText" class="text-slate-600 pt-0.5"></p>
+              </div>
+
+              <!-- Visual Evidence Bullets -->
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                  Visual Evidence Extracted by Gemini 4
+                </h4>
+                <ul id="visualObservationsList" class="space-y-1.5 text-sm text-slate-800"></ul>
+              </div>
+
+              <!-- 3. TRILINGUAL COMPLAINT TABS & DISPATCH -->
+              <div class="border-t border-slate-200 pt-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm font-extrabold text-slate-900">Official Formal Complaint Draft</h4>
+                    <p class="text-xs text-slate-500">Switch language tab below — edits update Copy &amp; Email Dispatch live</p>
+                  </div>
+
+                  <!-- Language Tabs: Marathi | Hindi | English -->
+                  <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="tablist">
+                    <button type="button" data-lang="mr" class="lang-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-slate-900 text-white shadow-sm">
+                      मराठी
+                    </button>
+                    <button type="button" data-lang="hi" class="lang-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-700 hover:text-slate-900">
+                      हिंदी
+                    </button>
+                    <button type="button" data-lang="en" class="lang-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-700 hover:text-slate-900">
+                      English
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Subject Line Editable Input -->
+                <div>
+                  <label for="emailSubjectInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                    Email Subject
+                  </label>
+                  <input id="emailSubjectInput" type="text" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                </div>
+
+                <!-- Complaint Body Editable Textarea -->
+                <div>
+                  <textarea id="complaintDraftTextarea" rows="10" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white p-3.5 text-sm text-slate-900 deva-text focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                </div>
+
+                <!-- Action Buttons: Copy Draft + Prefilled mailto: + Gmail Web -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+                  <button id="copyDraftBtn" type="button" class="sm:col-span-4 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                    <span id="copyBtnIcon">📋</span>
+                    <span id="copyBtnText">Copy Draft</span>
+                  </button>
+
+                  <a id="mailtoDispatchLink" href="#" class="sm:col-span-5 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm text-center">
+                    <span>✉️ Dispatch via Email App</span>
+                  </a>
+
+                  <a id="gmailWebLink" href="#" target="_blank" rel="noopener noreferrer" class="sm:col-span-3 py-3 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs transition flex items-center justify-center gap-1.5 text-center">
+                    <span>Gmail Web ↗</span>
+                  </a>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-normal">
+                  💡 <strong>Tip:</strong> Attach your street hazard photo in your mail client before tapping Send. Clicking <em>Dispatch via Email App</em> also copies the full complaint to your clipboard automatically.
+                </p>
+              </div>
+
+              <!-- Helplines Footer & Metadata -->
+              <div class="border-t border-slate-200 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div id="helplinesFooterRow" class="flex flex-wrap items-center gap-2"></div>
+                <div id="inferenceMetaText" class="font-mono"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- 15 PMC Wards & SLAs Reference Drawer Modal -->
+  <div id="directoryModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-civic-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold">Pune Civic Grounding Directory</h3>
+          <p class="text-xs text-slate-300">Embedded 15 PMC Regional Ward Offices, Core Departments, MSEDCL &amp; Traffic Police SLAs</p>
+        </div>
+        <button id="closeDirectoryBtn" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-6 text-xs sm:text-sm">
+        <div>
+          <h4 class="font-extrabold text-slate-900 uppercase tracking-wider text-xs mb-2.5">Departments &amp; Non-PMC Utilities</h4>
+          <div id="modalDepartmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-slate-900 uppercase tracking-wider text-xs mb-2.5">All 15 PMC Regional Ward Offices</h4>
+          <div id="modalWardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-8 border-t border-slate-200 bg-white text-xs text-slate-500 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <span><strong>CivicLens Pune</strong> · Built with Google Gemini 4 Interactions API (<code class="font-mono">google-genai</code>)</span>
+      <span>Grounded on PMC 15 Regional Wards · MSEDCL (1912) · Emergency (112)</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

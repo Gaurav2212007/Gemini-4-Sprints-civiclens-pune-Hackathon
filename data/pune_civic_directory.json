@@ -1,0 +1,555 @@
+{
+  "city": "Pune",
+  "state": "Maharashtra",
+  "municipal_body": "Pune Municipal Corporation (PMC)",
+  "bounding_box": {
+    "min_lat": 18.40,
+    "max_lat": 18.64,
+    "min_lng": 73.72,
+    "max_lng": 73.99
+  },
+  "emergency_helplines": [
+    {
+      "id": "pmc_toll_free",
+      "label": "PMC Care Toll-Free",
+      "label_mr": "मनपा टोल-फ्री हेल्पलाईन",
+      "label_hi": "पीएमसी टोल-फ्री हेल्पलाइन",
+      "number": "1800-1030-222",
+      "tel_uri": "tel:18001030222",
+      "scope": "All PMC Civic Complaints (24x7)"
+    },
+    {
+      "id": "msedcl_power",
+      "label": "MSEDCL Power Hazard",
+      "label_mr": "महावितरण आपत्कालीन सेवा",
+      "label_hi": "महावितरण बिजली आपातकाल",
+      "number": "1912",
+      "tel_uri": "tel:1912",
+      "scope": "Open Transformers, Live Wires, Sparks (24x7)"
+    },
+    {
+      "id": "national_emergency",
+      "label": "Police / Fire / Ambulance",
+      "label_mr": "आपत्कालीन प्रतिसाद सेवा",
+      "label_hi": "राष्ट्रीय आपातकालीन सेवा",
+      "number": "112",
+      "tel_uri": "tel:112",
+      "scope": "Life-Threatening Street & Traffic Emergencies"
+    },
+    {
+      "id": "pmc_disaster_cell",
+      "label": "PMC Disaster Cell",
+      "label_mr": "मनपा आपत्ती व्यवस्थापन कक्ष",
+      "label_hi": "पीएमसी आपदा नियंत्रण कक्ष",
+      "number": "020-25506800",
+      "tel_uri": "tel:02025506800",
+      "scope": "Severe Waterlogging, Tree Fall & Monsoon Hazards"
+    }
+  ],
+  "wards": [
+    {
+      "ward_id": "yerawada_kalas_dhanori",
+      "ward_number": 1,
+      "ward_name": "Yerawada – Kalas – Dhanori Regional Ward Office",
+      "ward_name_mr": "येरवडा – कळस – धानोरी क्षेत्रीय कार्यालय",
+      "ward_name_hi": "येरवडा – कलस – धानोरी क्षेत्रीय कार्यालय",
+      "zone": "Zone 1 (North-East)",
+      "email": "yerwada@punecorporation.org",
+      "phone": "020-25509100",
+      "centroid": { "lat": 18.5679, "lng": 73.8891 },
+      "address": "Sangamwadi Road, Near Yerawada Post Office, Yerawada, Pune 411006",
+      "localities": [
+        "Yerawada",
+        "Kalas",
+        "Dhanori",
+        "Vishrantwadi",
+        "Lohegaon",
+        "Tingre Nagar",
+        "Shastri Nagar",
+        "Commerzone"
+      ]
+    },
+    {
+      "ward_id": "nagar_road_vadgaonsheri",
+      "ward_number": 2,
+      "ward_name": "Nagar Road – Vadgaonsheri Regional Ward Office",
+      "ward_name_mr": "नगर रोड – वडगाव शेरी क्षेत्रीय कार्यालय",
+      "ward_name_hi": "नगर रोड – वडगाव शेरी क्षेत्रीय कार्यालय",
+      "zone": "Zone 1 (East)",
+      "email": "nagarroad@punecorporation.org",
+      "phone": "020-25509000",
+      "centroid": { "lat": 18.5626, "lng": 73.9265 },
+      "address": "Survey No. 197, Pune-Ahmednagar Road, Vadgaon Sheri, Pune 411014",
+      "localities": [
+        "Viman Nagar",
+        "Kharadi",
+        "Kalyani Nagar",
+        "Vadgaon Sheri",
+        "Chandan Nagar",
+        "Wagholi",
+        "Ramwadi",
+        "EON IT Park"
+      ]
+    },
+    {
+      "ward_id": "dhole_patil_road",
+      "ward_number": 3,
+      "ward_name": "Dhole Patil Road Regional Ward Office",
+      "ward_name_mr": "ढोले पाटील रोड क्षेत्रीय कार्यालय",
+      "ward_name_hi": "ढोले पाटिल रोड क्षेत्रीय कार्यालय",
+      "zone": "Zone 2 (Central-East)",
+      "email": "dholepatil@punecorporation.org",
+      "phone": "020-25597394",
+      "centroid": { "lat": 18.5362, "lng": 73.8845 },
+      "address": "Dhole Patil Road, Near Ruby Hall Clinic, Pune 411001",
+      "localities": [
+        "Koregaon Park",
+        "Dhole Patil Road",
+        "Boat Club Road",
+        "Bund Garden",
+        "Pune Station",
+        "Sangamwadi",
+        "Tadiwala Road",
+        "Wadia College Road"
+      ]
+    },
+    {
+      "ward_id": "aundh_baner",
+      "ward_number": 4,
+      "ward_name": "Aundh – Baner Regional Ward Office",
+      "ward_name_mr": "औंध – बाणेर क्षेत्रीय कार्यालय",
+      "ward_name_hi": "औंध – बानेर क्षेत्रीय कार्यालय",
+      "zone": "Zone 2 (North-West)",
+      "email": "aundh@punecorporation.org",
+      "phone": "020-25597100",
+      "centroid": { "lat": 18.5602, "lng": 73.7997 },
+      "address": "Parihar Chowk, DP Road, Aundh, Pune 411007",
+      "localities": [
+        "Aundh",
+        "Baner",
+        "Balewadi",
+        "Pashan",
+        "Bopodi",
+        "Sus Road",
+        "Pancard Club Road",
+        "Balewadi High Street"
+      ]
+    },
+    {
+      "ward_id": "shivajinagar_ghole_road",
+      "ward_number": 5,
+      "ward_name": "Shivajinagar – Ghole Road Regional Ward Office",
+      "ward_name_mr": "शिवाजीनगर – घोले रोड क्षेत्रीय कार्यालय",
+      "ward_name_hi": "शिवाजीनगर – घोले रोड क्षेत्रीय कार्यालय",
+      "zone": "Zone 2 (Central-West)",
+      "email": "shivajinagar@punecorporation.org",
+      "phone": "020-25501500",
+      "centroid": { "lat": 18.5246, "lng": 73.8427 },
+      "address": "Ghole Road, Near Balgandharva Rangmandir, Shivajinagar, Pune 411005",
+      "localities": [
+        "Shivajinagar",
+        "Deccan Gymkhana",
+        "FC Road",
+        "JM Road",
+        "Ghole Road",
+        "Model Colony",
+        "Gokhalenagar",
+        "Prabhat Road",
+        "SB Road (Senapati Bapat Road)",
+        "Law College Road"
+      ]
+    },
+    {
+      "ward_id": "kothrud_bavdhan",
+      "ward_number": 6,
+      "ward_name": "Kothrud – Bavdhan Regional Ward Office",
+      "ward_name_mr": "कोथरूड – बावधन क्षेत्रीय कार्यालय",
+      "ward_name_hi": "कोथरूड – बावधन क्षेत्रीय कार्यालय",
+      "zone": "Zone 3 (West)",
+      "email": "kothrud@punecorporation.org",
+      "phone": "020-25501600",
+      "centroid": { "lat": 18.5074, "lng": 73.8077 },
+      "address": "Paud Road, Near Kothrud Stand / Karve Statue, Kothrud, Pune 411038",
+      "localities": [
+        "Kothrud",
+        "Bavdhan",
+        "Paud Road",
+        "Ideal Colony",
+        "Mayur Colony",
+        "Dahanukar Colony",
+        "Chandni Chowk",
+        "MIT Road"
+      ]
+    },
+    {
+      "ward_id": "warje_karvenagar",
+      "ward_number": 7,
+      "ward_name": "Warje – Karvenagar Regional Ward Office",
+      "ward_name_mr": "वारजे – कर्वेनगर क्षेत्रीय कार्यालय",
+      "ward_name_hi": "वारजे – कर्वेनगर क्षेत्रीय कार्यालय",
+      "zone": "Zone 3 (South-West)",
+      "email": "warjekarvenagar@punecorporation.org",
+      "phone": "020-25597700",
+      "centroid": { "lat": 18.4865, "lng": 73.8095 },
+      "address": "Karvenagar Main Road, Near Cummins College, Pune 411052",
+      "localities": [
+        "Warje",
+        "Karvenagar",
+        "Warje Malwadi",
+        "Hingne Budruk",
+        "Uttamnagar",
+        "Shivane",
+        "NDA Road"
+      ]
+    },
+    {
+      "ward_id": "sinhagad_road",
+      "ward_number": 8,
+      "ward_name": "Sinhagad Road Regional Ward Office",
+      "ward_name_mr": "सिंहगड रोड क्षेत्रीय कार्यालय",
+      "ward_name_hi": "सिंहगड रोड क्षेत्रीय कार्यालय",
+      "zone": "Zone 3 (South-West)",
+      "email": "sinhgadroad@punecorporation.org",
+      "phone": "020-25508200",
+      "centroid": { "lat": 18.4721, "lng": 73.8224 },
+      "address": "Manik Baug, Sinhagad Road, Pune 411051",
+      "localities": [
+        "Sinhagad Road",
+        "Anand Nagar",
+        "Vadgaon Budruk",
+        "Manik Baug",
+        "Hingne Khurd",
+        "Dhayari",
+        "Narhe",
+        "Nanded City"
+      ]
+    },
+    {
+      "ward_id": "dhankawadi_sahakarnagar",
+      "ward_number": 9,
+      "ward_name": "Dhankawadi – Sahakarnagar Regional Ward Office",
+      "ward_name_mr": "धनकवडी – सहकारनगर क्षेत्रीय कार्यालय",
+      "ward_name_hi": "धनकवडी – सहकारनगर क्षेत्रीय कार्यालय",
+      "zone": "Zone 4 (South)",
+      "email": "dhankawadi@punecorporation.org",
+      "phone": "020-25508904",
+      "centroid": { "lat": 18.4648, "lng": 73.8569 },
+      "address": "Pune-Satara Road, Near Shankar Maharaj Math, Dhankawadi, Pune 411043",
+      "localities": [
+        "Dhankawadi",
+        "Katraj",
+        "Sahakarnagar",
+        "Ambegaon Budruk",
+        "Balaji Nagar",
+        "Padmavati",
+        "Bharati Vidyapeeth"
+      ]
+    },
+    {
+      "ward_id": "bibwewadi",
+      "ward_number": 10,
+      "ward_name": "Bibwewadi Regional Ward Office",
+      "ward_name_mr": "बिबवेवाडी क्षेत्रीय कार्यालय",
+      "ward_name_hi": "बिबवेवाडी क्षेत्रीय कार्यालय",
+      "zone": "Zone 4 (South-Central)",
+      "email": "bibwewadi@punecorporation.org",
+      "phone": "020-29520920",
+      "centroid": { "lat": 18.4785, "lng": 73.8685 },
+      "address": "Bibwewadi Main Road, Near Yash Lawns, Pune 411037",
+      "localities": [
+        "Bibwewadi",
+        "Market Yard",
+        "Gultekdi",
+        "Mukund Nagar",
+        "Maharshi Nagar",
+        "Salisbury Park",
+        "Gangadham"
+      ]
+    },
+    {
+      "ward_id": "kondhwa_yewalewadi",
+      "ward_number": 11,
+      "ward_name": "Kondhwa – Yewalewadi Regional Ward Office",
+      "ward_name_mr": "कोंढवा – येवलेवाडी क्षेत्रीय कार्यालय",
+      "ward_name_hi": "कोंढवा – येवलेवाडी क्षेत्रीय कार्यालय",
+      "zone": "Zone 4 (South-East)",
+      "email": "kondhwa@punecorporation.org",
+      "phone": "020-25508811",
+      "centroid": { "lat": 18.4622, "lng": 73.8926 },
+      "address": "Kondhwa Khurd, Near Jyoti Restaurant / NIBM Junction, Pune 411048",
+      "localities": [
+        "Kondhwa",
+        "NIBM Road",
+        "Undri",
+        "Yewalewadi",
+        "Salunke Vihar",
+        "Lullanagar",
+        "Pisoli",
+        "Kausar Baugh"
+      ]
+    },
+    {
+      "ward_id": "wanowrie_ramtekdi",
+      "ward_number": 12,
+      "ward_name": "Wanowrie – Ramtekdi Regional Ward Office",
+      "ward_name_mr": "वानवडी – रामटेकडी क्षेत्रीय कार्यालय",
+      "ward_name_hi": "वानवडी – रामटेकडी क्षेत्रीय कार्यालय",
+      "zone": "Zone 5 (South-East)",
+      "email": "ro.wanawadi@punecorporation.org",
+      "phone": "020-25506251",
+      "centroid": { "lat": 18.4956, "lng": 73.9032 },
+      "address": "Wanowrie Bazaar, Near Jagtap Chowk / Fatima Nagar, Pune 411040",
+      "localities": [
+        "Wanowrie",
+        "Fatima Nagar",
+        "Ramtekdi",
+        "Ghorpadi",
+        "Sopan Baug",
+        "BT Kawade Road",
+        "Netaji Nagar"
+      ]
+    },
+    {
+      "ward_id": "hadapsar_mundhwa",
+      "ward_number": 13,
+      "ward_name": "Hadapsar – Mundhwa Regional Ward Office",
+      "ward_name_mr": "हडपसर – मुंढवा क्षेत्रीय कार्यालय",
+      "ward_name_hi": "हडपसर – मुंढवा क्षेत्रीय कार्यालय",
+      "zone": "Zone 5 (East)",
+      "email": "hadapsar@punecorporation.org",
+      "phone": "020-25597401",
+      "centroid": { "lat": 18.5089, "lng": 73.9259 },
+      "address": "Pune-Solapur Road, Gadital, Hadapsar, Pune 411028",
+      "localities": [
+        "Hadapsar",
+        "Magarpatta City",
+        "Mundhwa",
+        "Amanora Park Town",
+        "Keshav Nagar",
+        "Manjri",
+        "Sadesataranali",
+        "Fursungi"
+      ]
+    },
+    {
+      "ward_id": "bhavani_peth",
+      "ward_number": 14,
+      "ward_name": "Bhavani Peth Regional Ward Office",
+      "ward_name_mr": "भवानी पेठ क्षेत्रीय कार्यालय",
+      "ward_name_hi": "भवानी पेठ क्षेत्रीय कार्यालय",
+      "zone": "Zone 5 (Central Core East)",
+      "email": "ro.bhavanipeth@punecorporation.org",
+      "phone": "020-25597101",
+      "centroid": { "lat": 18.5112, "lng": 73.8689 },
+      "address": "Jawaharlal Nehru Road (Timber Market), Bhavani Peth, Pune 411042",
+      "localities": [
+        "Bhavani Peth",
+        "Nana Peth",
+        "Rasta Peth",
+        "Somwar Peth",
+        "Mangalwar Peth",
+        "Ghorpade Peth",
+        "Guruwar Peth",
+        "Swargate East",
+        "MG Road Fringe"
+      ]
+    },
+    {
+      "ward_id": "kasba_vishrambaugwada",
+      "ward_number": 15,
+      "ward_name": "Kasba – Vishrambaugwada Regional Ward Office",
+      "ward_name_mr": "कसबा – विश्रामबागवाडा क्षेत्रीय कार्यालय",
+      "ward_name_hi": "कसबा – विश्रामबागवाडा क्षेत्रीय कार्यालय",
+      "zone": "Zone 5 (Historic Core)",
+      "email": "kasbapeth@punecorporation.org",
+      "phone": "020-25501100",
+      "centroid": { "lat": 18.5138, "lng": 73.8548 },
+      "address": "Thorale Bajirao Road, Near Shaniwar Wada / Vishrambaugwada, Pune 411030",
+      "localities": [
+        "Kasba Peth",
+        "Sadashiv Peth",
+        "Narayan Peth",
+        "Shaniwar Peth",
+        "Budhwar Peth",
+        "Shukrawar Peth",
+        "Raviwar Peth",
+        "Laxmi Road",
+        "Tilak Road",
+        "Swargate West"
+      ]
+    }
+  ],
+  "departments": {
+    "pmc_road": {
+      "department_key": "pmc_road",
+      "agency": "PMC",
+      "agency_badge": "PMC Municipal Dept",
+      "name": "PMC Road Department (पथ विभाग)",
+      "name_mr": "पुणे महानगरपालिका – पथ विभाग",
+      "name_hi": "पुणे महानगरपालिका – पथ (सड़क) विभाग",
+      "email": "road@punecorporation.org",
+      "cc_central": "info@punecorporation.org",
+      "helpline": "1800-1030-222",
+      "sla_hours": 48,
+      "sla_emergency_hours": 24,
+      "sla_label": "48 hrs (24 hrs for arterial/high-risk potholes)",
+      "covers_hazards": ["pothole", "other_civic_hazard"]
+    },
+    "pmc_swm": {
+      "department_key": "pmc_swm",
+      "agency": "PMC",
+      "agency_badge": "PMC Solid Waste",
+      "name": "PMC Solid Waste Management Dept (घनकचरा व्यवस्थापन विभाग)",
+      "name_mr": "पुणे महानगरपालिका – घनकचरा व्यवस्थापन विभाग",
+      "name_hi": "पुणे महानगरपालिका – ठोस कचरा प्रबंधन विभाग",
+      "email": "swm@punecorporation.org",
+      "cc_central": "info@punecorporation.org",
+      "helpline": "1800-1030-222",
+      "sla_hours": 24,
+      "sla_emergency_hours": 12,
+      "sla_label": "24 hrs Garbage Clearance SLA",
+      "covers_hazards": ["overflowing_garbage"]
+    },
+    "pmc_electrical": {
+      "department_key": "pmc_electrical",
+      "agency": "PMC",
+      "agency_badge": "PMC Streetlight Dept",
+      "name": "PMC Electrical & Streetlight Dept (विद्युत विभाग)",
+      "name_mr": "पुणे महानगरपालिका – विद्युत विभाग (पथदिवे)",
+      "name_hi": "पुणे महानगरपालिका – विद्युत (स्ट्रीटलाइट) विभाग",
+      "email": "elect@punecorporation.org",
+      "cc_central": "info@punecorporation.org",
+      "helpline": "1800-1030-222",
+      "sla_hours": 48,
+      "sla_emergency_hours": 12,
+      "sla_label": "24–48 hrs Streetlight Rectification SLA",
+      "covers_hazards": ["broken_streetlight"]
+    },
+    "pmc_garden_disaster": {
+      "department_key": "pmc_garden_disaster",
+      "agency": "PMC",
+      "agency_badge": "PMC Tree & Disaster Cell",
+      "name": "PMC Garden Dept & Disaster Management Cell (उद्यान व आपत्ती व्यवस्थापन)",
+      "name_mr": "पुणे महानगरपालिका – उद्यान विभाग व आपत्ती व्यवस्थापन कक्ष",
+      "name_hi": "पुणे महानगरपालिका – उद्यान विभाग एवं आपदा प्रबंधन कक्ष",
+      "email": "garden@punecorporation.org",
+      "cc_central": "disastermanagement@punecorporation.org",
+      "helpline": "020-25506800 / 1800-1030-222",
+      "sla_hours": 12,
+      "sla_emergency_hours": 4,
+      "sla_label": "4 hrs Emergency Road Clearance SLA",
+      "covers_hazards": ["fallen_tree"]
+    },
+    "pmc_drainage": {
+      "department_key": "pmc_drainage",
+      "agency": "PMC",
+      "agency_badge": "PMC Stormwater & Drainage",
+      "name": "PMC Drainage & Stormwater Dept (मलनिःसारण व पावसाळी गटार विभाग)",
+      "name_mr": "पुणे महानगरपालिका – मलनिःसारण व पावसाळी वाहिनी विभाग",
+      "name_hi": "पुणे महानगरपालिका – जल निकासी एवं स्टॉर्मवॉटर विभाग",
+      "email": "drainage@punecorporation.org",
+      "cc_central": "info@punecorporation.org",
+      "helpline": "020-25506800 / 1800-1030-222",
+      "sla_hours": 12,
+      "sla_emergency_hours": 4,
+      "sla_label": "4–6 hrs Active Waterlogging Dewatering SLA",
+      "covers_hazards": ["waterlogging"]
+    },
+    "pmc_encroachment_traffic": {
+      "department_key": "pmc_encroachment_traffic",
+      "agency": "JOINT_PMC_TRAFFIC",
+      "agency_badge": "PMC Encroachment + Traffic Police",
+      "name": "PMC Anti-Encroachment Dept & Pune City Traffic Police (अतिक्रमण निर्मूलन व वाहतूक पोलीस)",
+      "name_mr": "पुणे मनपा अतिक्रमण निर्मूलन विभाग व पुणे शहर वाहतूक पोलीस",
+      "name_hi": "पुणे मनपा अतिक्रमण उन्मूलन विभाग एवं पुणे यातायात पुलिस",
+      "email": "encroachment@punecorporation.org",
+      "cc_central": "cp.pune.traffic@mahapolice.gov.in",
+      "helpline": "1800-1030-222 / 020-26208225",
+      "sla_hours": 72,
+      "sla_emergency_hours": 12,
+      "sla_label": "72 hrs Removal SLA (12 hrs if blocking active carriageway)",
+      "covers_hazards": ["footpath_encroachment"]
+    },
+    "msedcl_pune": {
+      "department_key": "msedcl_pune",
+      "agency": "MSEDCL",
+      "agency_badge": "MSEDCL State Power Utility (Non-PMC)",
+      "name": "MSEDCL Pune Zone – Mahavitaran (महावितरण पुणे परिमंडळ)",
+      "name_mr": "महावितरण (MSEDCL) – पुणे परिमंडळ आपत्कालीन विद्युत विभाग",
+      "name_hi": "महावितरण (MSEDCL) – पुणे जोन विद्युत सुरक्षा विभाग",
+      "email": "customercare@mahadiscom.in",
+      "cc_central": "elect@punecorporation.org",
+      "helpline": "1912 / 112",
+      "sla_hours": 4,
+      "sla_emergency_hours": 2,
+      "sla_label": "2–4 hrs Critical Electrical Safety Isolation SLA",
+      "covers_hazards": ["open_transformer_box"]
+    },
+    "pune_traffic_police": {
+      "department_key": "pune_traffic_police",
+      "agency": "PUNE_TRAFFIC_POLICE",
+      "agency_badge": "Pune City Traffic Police (Non-PMC)",
+      "name": "Pune City Traffic Police Control Room (पुणे शहर वाहतूक पोलीस शाखा)",
+      "name_mr": "पुणे शहर वाहतूक पोलीस नियंत्रण कक्ष",
+      "name_hi": "पुणे शहर यातायात पुलिस नियंत्रण कक्ष",
+      "email": "cp.pune.traffic@mahapolice.gov.in",
+      "cc_central": "info@punecorporation.org",
+      "helpline": "020-26208225 / 112",
+      "sla_hours": 6,
+      "sla_emergency_hours": 1,
+      "sla_label": "1–6 hrs Traffic Obstruction & Signal Safety SLA",
+      "covers_hazards": []
+    }
+  },
+  "hazard_catalog": [
+    {
+      "key": "pothole",
+      "label": "Pothole / Damaged Road",
+      "label_mr": "रस्त्यावरील खड्डे",
+      "label_hi": "सड़क का गड्ढा",
+      "default_department_key": "pmc_road"
+    },
+    {
+      "key": "overflowing_garbage",
+      "label": "Overflowing Garbage / Chronic Spot",
+      "label_mr": "उघड्यावर साचलेला कचरा",
+      "label_hi": "कचरे का ढेर / गंदगी",
+      "default_department_key": "pmc_swm"
+    },
+    {
+      "key": "broken_streetlight",
+      "label": "Broken / Dark Streetlight",
+      "label_mr": "बंद / नादुरुस्त पथदिवे",
+      "label_hi": "खराब स्ट्रीटलाइट",
+      "default_department_key": "pmc_electrical"
+    },
+    {
+      "key": "fallen_tree",
+      "label": "Fallen Tree / Dangerous Branch",
+      "label_mr": "पडलेले झाड / धोकादायक फांदी",
+      "label_hi": "गिरा हुआ पेड़ / खतरनाक टहनी",
+      "default_department_key": "pmc_garden_disaster"
+    },
+    {
+      "key": "waterlogging",
+      "label": "Waterlogging / Choked Drain",
+      "label_mr": "रस्त्यावर साचलेले पाणी / तुंबलेले गटार",
+      "label_hi": "जलभराव / जाम नाला",
+      "default_department_key": "pmc_drainage"
+    },
+    {
+      "key": "footpath_encroachment",
+      "label": "Footpath Encroachment / Obstruction",
+      "label_mr": "पदपथावरील अतिक्रमण",
+      "label_hi": "फुटपाथ अतिक्रमण",
+      "default_department_key": "pmc_encroachment_traffic"
+    },
+    {
+      "key": "open_transformer_box",
+      "label": "Open Transformer / Exposed Live Wires",
+      "label_mr": "उघडा डीपी / ट्रान्सफॉर्मर / उघड्या तारा",
+      "label_hi": "खुला ट्रांसफॉर्मर बॉक्स / नंगे बिजली के तार",
+      "default_department_key": "msedcl_pune"
+    }
+  ]
+}
